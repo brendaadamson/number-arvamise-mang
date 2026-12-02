@@ -1,28 +1,48 @@
-const number = Math.floor(Math.random() * 100) + 1;
-
 console.log("Tere tulemast numbri arvamise mängu!");
-console.log("Arva ära number vahemikus 1–100.");
 
-let katsed = 0;
+let maksimumarv: number | null = null;
 
-while (true) {
-    const sisend = prompt("Sisesta oma pakkumine:");
+while (maksimumarv === null) {
+    const sisend = prompt("Vali maksimumarv (täisarv, mis on suurem kui 1):");
 
     if (sisend === null) {
         break;
     }
 
-    const pakkumine = Number(sisend);
-    katsed++;
+    const sisestatudMaksimumarv = Number(sisend);
 
-    if (pakkumine < number) {
-        console.log("Liiga väike!");
-    } else if (pakkumine > number) {
-        console.log("Liiga suur!");
-    } else if (pakkumine === number) {
-        console.log("Õige! Arvasid ära " + katsed + " katsega!");
-        break;
+    if (Number.isInteger(sisestatudMaksimumarv) && sisestatudMaksimumarv > 1) {
+        maksimumarv = sisestatudMaksimumarv;
     } else {
-        console.log("Palun sisesta number!");
+        console.log("Palun sisesta täisarv, mis on suurem kui 1!");
+    }
+}
+
+if (maksimumarv !== null) {
+    const number = Math.floor(Math.random() * maksimumarv) + 1;
+    console.log("Arva ära number vahemikus 1–" + maksimumarv + ".");
+
+    let katsed = 0;
+
+    while (true) {
+        const sisend = prompt("Sisesta oma pakkumine:");
+
+        if (sisend === null) {
+            break;
+        }
+
+        const pakkumine = Number(sisend);
+        katsed++;
+
+        if (pakkumine < number) {
+            console.log("Liiga väike!");
+        } else if (pakkumine > number) {
+            console.log("Liiga suur!");
+        } else if (pakkumine === number) {
+            console.log("Õige! Arvasid ära " + katsed + " katsega!");
+            break;
+        } else {
+            console.log("Palun sisesta number!");
+        }
     }
 }
